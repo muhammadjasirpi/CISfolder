@@ -1,0 +1,19 @@
+#include <iostream>
+
+int main()
+{
+    int favNum = 7;
+    float decimal = 0.5;
+    char letter = 'A';
+    std::cout << "Hello Inventory System!\n";
+    std::cout << "Enter your favorite number!: \n";
+    std::cin >> favNum;
+    std::cout << "Your favorite number is " << favNum << "!\n";
+    std::cout << "Now that we have your favorite number, please provide a decimal and a char\n";
+    std::cin >> decimal >> letter;
+    std::cout << "The decimal and char you inputed are " << decimal << " and " << letter << "!\n";
+    std::cout << "Size of int: " << sizeof(int) << " bytes\n";
+    std::cout << "Size of float: " << sizeof(float) << " bytes\n";
+    std::cout << "Size of char: " << sizeof(char) << " bytes\n";
+    return 0;
+}
