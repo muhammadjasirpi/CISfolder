@@ -1,0 +1,69 @@
+#include <iostream>
+using namespace std;
+
+
+int main()
+{
+    float n1;
+    float n2;
+    float n3;
+    ///For lines 7-9 I seperated them to be read easier
+    
+    cout << "Enter three numbers: ";
+    cin >> n1 >> n2 >> n3;
+    ///For line 13 I had to change the arrows to allow input
+    if(n1 > n2 && n1 > n3){
+        /* 
+            for line 15 I changed the conditions to match the
+            desired output
+        */
+        cout << "Largest number: " << n1;
+    }
+        if(n2 > n1 && n2 > n3){
+            /*
+                for line 22 I changed the conditions to get
+                the desired output
+            */
+            cout << "Largest number: " << n2;
+        }
+            if(n3 > n1 && n3 > n2){
+            /*
+                for line 29 I changed the conditions to get
+                the desired output
+            */
+                cout << "Largest number: " << n3;
+            }
+    return 0;
+}
+
+int menu()
+{
+    char menuItem;
+    
+    cout << "************** MENU **************" << '\n';
+    cout << "Please enter a number between 1-5 ";
+    cout << "to view our menu items: ";
+    cin >> menuItem;
+    
+    switch(menuItem){
+    case '1':
+        cout << "Chesse Burger \n";
+        break;
+    case '2':
+        cout << "Fries \n";
+        break;
+    case '3':
+        cout << "Milkshake \n";
+        break;
+    case '4':
+        cout << "Chips \n";
+        break;
+    case '5':
+        cout << "Chocolate Chip Cookie \n";
+        break;
+    default : 
+        std::cout << "That wasn't a vaild item number \n";
+        break;
+    }
+    cout << "****************************************" << '\n';
+}

@@ -1,0 +1,101 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>
+#include <iomanip>
+
+using namespace std;
+
+struct Item {
+    string name;
+    double price;
+};
+
+void addItem(vector<Item> &cart);
+void saveToFile(const vector<Item> &cart);
+void loadFromFile(vector<Item> &cart);
+void viewCheckout(const vector<Item> &cart);
+
+int main() {
+    vector<Item> cart;
+    int choice;
+
+    cout << "--- Welcome! ---" << endl;
+
+    while (true) {
+        cout << "\n1. Add Item\n2. Save Cart to File\n3. Load Cart from File\n4. View Checkout\n5. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            addItem(cart);
+        } else if (choice == 2) {
+            saveToFile(cart);
+        } else if (choice == 3) {
+            loadFromFile(cart);
+        } else if (choice == 4) {
+            viewCheckout(cart);
+        } else if (choice == 5) {
+            cout << "Goodbye!" << endl;
+            break;
+        } else {
+            cout << "Invalid choice. Try again." << endl;
+        }
+    }
+
+    return 0;
+}
+
+void addItem(vector<Item> &cart) {
+    Item newItem;
+    cout << "Enter item name: ";
+    cin.ignore();
+    getline(cin, newItem.name);
+    cout << "Enter price: ";
+    cin >> newItem.price;
+    cart.push_back(newItem);
+    cout << "Item added!" << endl;
+}
+
+void saveToFile(const vector<Item> &cart) {
+    ofstream outFile("cart.txt");
+    for (const auto &item : cart) {
+        outFile << item.name << endl;
+        outFile << item.price << endl;
+    }
+    outFile.close();
+    cout << "Cart saved to cart.txt" << endl;
+}
+
+void loadFromFile(vector<Item> &cart) {
+    ifstream inFile("cart.txt");
+    if (!inFile) {
+        cout << "No saved cart found." << endl;
+        return;
+    }
+    cart.clear(); 
+    Item tempItem;
+    while (getline(inFile, tempItem.name)) {
+        if (inFile >> tempItem.price) {
+            inFile.ignore(); 
+            cart.push_back(tempItem);
+        }
+    }
+    inFile.close();
+    cout << "Cart loaded from file!" << endl;
+}
+
+void viewCheckout(const vector<Item> &cart) {
+    if (cart.empty()) {
+        cout << "The cart is empty." << endl;
+        return;
+    }
+    double total = 0;
+    cout << "\n--- Receipt ---" << endl;
+    for (const auto &item : cart) {
+        cout << "- " << left << setw(15) << item.name << "$" << item.price << endl;
+        total += item.price;
+    }
+    cout << "--------------------" << endl;
+    cout << "Total: $" << fixed << setprecision(2) << total << endl;
+}
