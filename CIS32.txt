@@ -1,0 +1,63 @@
+#include <iostream>
+#include <string>
+
+//base class
+class User {
+protected:
+    std::string username;
+public:
+    User(const std::string& name) : username(name) {}
+    virtual void accessLevel() {
+        std::cout << "User: " << username << "\n";
+        std::cout << "Access Level: General user. Limited access.\n";
+    }
+    virtual ~User() {}
+};
+
+//employee
+class Employee : public User {
+public:
+    Employee(const std::string& name) : User(name) {}
+    void accessLevel() override {
+        std::cout << "Employee: " << username << "\n";
+        std::cout << "Access Level: View inventory and check stock levels.\n";
+    }
+};
+
+//manager
+class Manager : public User {
+public:
+    Manager(const std::string& name) : User(name) {}
+    void accessLevel() override {
+        std::cout << "Manager: " << username << "\n";
+        std::cout << "Access Level: View/add/remove inventory items, manage employees.\n";
+    }
+};
+
+//administrator
+class Admin : public User {
+public:
+    Admin(const std::string& name) : User(name) {}
+    void accessLevel() override {
+        std::cout << "Administrator: " << username << "\n";
+        std::cout << "Access Level: Full system control, manage users, configure system settings.\n";
+    }
+};
+
+int main() {
+    User* users[3];
+    users[0] = new Employee("Anastasia");
+    users[1] = new Manager("Billy");
+    users[2] = new Admin("Leroy");
+
+    for (int i = 0; i < 3; ++i) {
+        users[i]->accessLevel();
+        std::cout << "-------------------------\n";
+    }
+
+    for (int i = 0; i < 3; ++i) {
+        delete users[i];
+    }
+
+    return 0;
+}

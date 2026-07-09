@@ -1,0 +1,87 @@
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <string>
+
+class ProductEntry {
+public:
+    std::string date;
+    std::string platform;
+    std::string category;
+    std::string model_name;
+    std::string current_price_usd;
+
+    ProductEntry(const std::string& d, const std::string& p, const std::string& c,
+                 const std::string& m, const std::string& price)
+        : date(d), platform(p), category(c), model_name(m), current_price_usd(price) {}
+};
+
+std::vector<std::string> splitCSVLine(const std::string& line) {
+    std::vector<std::string> result;
+    std::stringstream ss(line);
+    std::string item;
+    while (std::getline(ss, item, ',')) {
+        result.push_back(item);
+    }
+    return result;
+}
+
+int main() {
+    std::ifstream file("apple_products_pricing_2020_2026.csv");
+    if (!file.is_open()) {
+        std::cerr << "Could not open the file.\n";
+        return 1;
+    }
+
+    std::string line;
+
+    if (!std::getline(file, line)) {
+        std::cerr << "File is empty or missing header.\n";
+        return 1;
+    }
+
+    std::vector<ProductEntry> entries;
+    while (std::getline(file, line) && entries.size() < 10) {
+        auto fields = splitCSVLine(line);
+
+        if (fields.size() < 9) continue;
+
+        ProductEntry entry(
+            fields[0],
+            fields[1],
+            fields[2],
+            fields[3],
+            fields[7]
+        );
+        entries.push_back(entry);
+    }
+    file.close();
+
+    std::cout << "Date\tPlatform\tCategory\tModel Name\tCurrent Price (USD)\n";
+    std::cout << "------------------------------------------------------------------\n";
+    for (const auto& entry : entries) {
+        std::cout << entry.date << "\t"
+                  << entry.platform << "\t"
+                  << entry.category << "\t"
+                  << entry.model_name << "\t"
+                  << entry.current_price_usd << "\n";
+    }
+
+    return 0;
+}
+
+/*
+#defines a ProductEntry class for storing the selected fields.
+#splitCSVLine() splits a line based on commas.
+#reads from the CSV, skips the header, and loads at least 10 entries.
+#extracts the fields: Date, Platform, Product_Category, Model_Name, Current_Price_USD.
+#displays these fields in a tabular format.
+
+structure (column indices):
+0: Date
+1: Platform
+2: Product_Category
+3: Model_Name
+7: Current_Price_USD
+*/
